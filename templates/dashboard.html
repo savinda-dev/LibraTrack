@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraTrack | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <h2>LibraTrack</h2>
+
+        <nav>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/books">Books</a>
+            <a href="/members">Members</a>
+            <a href="/borrow">Borrow Books</a>
+            <a href="/loans">Loans</a>
+        </nav>
+        
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    
+     </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome Back, {{ session["username"] }}!</p>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Library Overview</h2>
+            <p>Manage your library activities from one place.</p>
+        </section>
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Books</h3>
+                <p>{{ total_books }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <p>{{ total_members }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Borrowed Books</h3>
+                <p>{{ borrowed_books }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Overdue Books</h3>
+                <p>{{ overdue_books }}</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

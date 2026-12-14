@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraTrack | Edit Book</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <h2>LibraTrack</h2>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/books" class="active">Books</a>
+            <a href="/members">Members</a>
+            <a href="/borrow">Borrow Books</a>
+            <a href="/loans">Loans</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">
+            Logout
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <h1>Edit Book</h1>
+            <p>Update the book information.</p>
+        </header>
+
+        <section class="welcome-section">
+
+            <form method="POST">
+
+                <label>Book Title</label>
+                <input type="text" name="title"
+                       value="{{ book['title'] }}" required>
+
+                <label>Author</label>
+                <input type="text" name="author"
+                       value="{{ book['author'] }}" required>
+
+                <label>ISBN</label>
+                <input type="text" name="isbn"
+                       value="{{ book['isbn'] or '' }}">
+
+                <label>Category</label>
+                <input type="text" name="category"
+                       value="{{ book['category'] or '' }}">
+
+                <label>Quantity</label>
+                <input type="number" name="quantity"
+                       min="1" value="{{ book['quantity'] }}" required>
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

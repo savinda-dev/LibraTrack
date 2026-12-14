@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Member - LibraTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <h2>LibraTrack</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('books') }}">Books</a>
+            <a href="{{ url_for('members') }}" class="active">Members</a>
+            <a href="{{ url_for('borrow') }}">Borrow Books</a>
+            <a href="{{ url_for('loans') }}">Loans</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <h1>Add New Member</h1>
+            <p>Register a new member in your library.</p>
+        </header>
+
+        <section class="welcome-section">
+
+            <form method="POST" action="{{ url_for('add_member') }}">
+
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter member's name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter email address" required>
+
+                <label>Phone Number</label>
+                <input type="text" name="phone"
+                       placeholder="Enter phone number">
+
+                <label>Address</label>
+                <input type="text" name="address"
+                        placeholder="Enter member's address"></textarea>
+
+                <button type="submit">Register Member</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibraTrack | Borrow Books</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <h2>LibraTrack</h2>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/books">Books</a>
+            <a href="/members">Members</a>
+            <a href="/borrow" class="active">Borrow Books</a>
+            <a href="/loans">Loans</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">
+            Logout
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <h1>Borrow Books</h1>
+            <p>Create a new borrowing record.</p>
+        </header>
+
+        <section class="welcome-section">
+
+            <h2>Borrow a Book</h2>
+
+            <form method="POST" action="{{ url_for('borrow') }}"
+                  id="borrowForm">
+
+                <div class="form-group search-field-wrapper">
+                    <label for="bookSearch">Search and Select Book</label>
+
+                    <input type="text"
+                           id="bookSearch"
+                           placeholder="Type a book title or author..."
+                           autocomplete="off"
+                           required>
+
+                    <input type="hidden" name="book_id" id="bookId">
+
+                    <div class="search-results" id="bookResults">
+                        {% for book in books %}
+                        <button type="button"
+                                class="search-result"
+                                data-id="{{ book['id'] }}"
+                                data-label="{{ book['title'] }} — {{ book['author'] }}">
+                            {{ book['title'] }} — {{ book['author'] }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group search-field-wrapper">
+                    <label for="memberSearch">Search and Select Member</label>
+
+                    <input type="text"
+                           id="memberSearch"
+                           placeholder="Type a member name or email..."
+                           autocomplete="off"
+                           required>
+
+                    <input type="hidden" name="member_id" id="memberId">
+
+                    <div class="search-results" id="memberResults">
+                        {% for member in members %}
+                        <button type="button"
+                                class="search-result"
+                                data-id="{{ member['id'] }}"
+                                data-label="{{ member['name'] }} — {{ member['email'] }}">
+                            {{ member['name'] }} — {{ member['email'] }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="borrow_date">Borrow Date</label>
+                    <input type="date"
+                           name="borrow_date"
+                           id="borrow_date"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="due_date">Due Date</label>
+                    <input type="date"
+                           name="due_date"
+                           id="due_date"
+                           required>
+                </div>
+
+                <button type="submit" class="add-button">
+                    Borrow Book
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Member - LibraTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+        <h2>LibraTrack</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('books') }}">Books</a>
+            <a href="{{ url_for('members') }}" class="active">Members</a>
+            <a href="{{ url_for('borrow') }}">Borrow Books</a>
+            <a href="{{ url_for('loans') }}">Loans</a>
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <h1>Edit Member</h1>
+            <p>Update member information.</p>
+        </header>
+
+        <section class="welcome-section">
+
+            <form method="POST">
+
+                <label>Full Name</label>
+                <input type="text" name="name"
+                       value="{{ member['name'] }}" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       value="{{ member['email'] }}" required>
+
+                <label>Phone Number</label>
+                <input type="text" name="phone"
+                       value="{{ member['phone'] or '' }}">
+
+                <label>Address</label>
+                <textarea name="address">{{ member['address'] or '' }}</textarea>
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
